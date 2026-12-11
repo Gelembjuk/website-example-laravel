@@ -25,20 +25,13 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
-/.agents
 /.amp
-/.claude
-/.codex
 /.cursor
 /.factory
 /.grok
 /.junie
 /.kiro
 /.pi
-/.mcp.json
-/AGENTS.md
-/CLAUDE.md
-/boost.json
 /opencode.json
 /opencode.jsonc
 
@@ -46,3 +39,6 @@ yarn-error.log
 /build
 /deploy/deploy.env
 /deploy/.env.production
+
+# Personal Claude Code settings (the shared ones in .claude/ are committed)
+/.claude/settings.local.json
