@@ -1,14 +1,19 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "example/laravel-site-template",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
-    "keywords": ["laravel", "framework"],
+    "description": "A reference Laravel site: blog, shop, static pages, contact form and admin panel, built to be extended with Claude Code and deployed to ordinary PHP + MySQL hosting.",
+    "keywords": [
+        "laravel",
+        "livewire",
+        "filament",
+        "template",
+        "shared-hosting"
+    ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "filament/filament": "^5.12",
-        "laravel/chisel": "^0.1.0",
         "laravel/fortify": "^1.45.0",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
@@ -27,7 +32,6 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.9.3",
         "pestphp/pest": "^5.4",
-        "pestphp/pest-plugin-drift": "^5.0",
         "pestphp/pest-plugin-laravel": "^5.0"
     },
     "autoload": {
@@ -47,7 +51,9 @@
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
-            "@php artisan migrate --force",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate:fresh --seed --force",
+            "@php artisan storage:link --force",
             "npm install",
             "npm run build"
         ],
@@ -66,7 +72,7 @@
             "@test"
         ],
         "types:check": [
-            "phpstan analyse"
+            "phpstan analyse --memory-limit=1G"
         ],
         "test": [
             "@php artisan config:clear --ansi",
@@ -110,6 +116,9 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.4.1"
         }
     },
     "minimum-stability": "stable",

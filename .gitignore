@@ -41,3 +41,8 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Builds and deploy secrets
+/build
+/deploy/deploy.env
+/deploy/.env.production
