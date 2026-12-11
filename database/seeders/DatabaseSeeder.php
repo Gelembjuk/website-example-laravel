@@ -2,24 +2,28 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * `php artisan migrate --seed` fills a local database with demo content.
+     * It refuses to run in production: real sites start empty and get their
+     * first administrator from `php artisan app:make-admin you@example.com`.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (app()->isProduction()) {
+            $this->command->warn('Demo content is not seeded in production.');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            return;
+        }
+
+        $this->call([
+            DemoUsersSeeder::class,
+            DemoPagesSeeder::class,
+            DemoBlogSeeder::class,
+            DemoShopSeeder::class,
         ]);
     }
 }

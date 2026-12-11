@@ -32,5 +32,17 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="SITE_ADMIN_EMAIL" value="owner@example.com"/>
+        <env name="SITE_MODULE_BLOG" value="true"/>
+        <env name="SITE_MODULE_SHOP" value="true"/>
+        <env name="SITE_MODULE_CONTACT" value="true"/>
+        <env name="SHOP_CURRENCY" value="EUR"/>
+        <env name="SHOP_SHIPPING_FLAT_RATE" value="490"/>
+        <env name="SHOP_FREE_SHIPPING_FROM" value="5000"/>
+        <env name="SHOP_SHIPPING_COUNTRIES" value="DE,PL,UA"/>
+        <env name="SHOP_BANK_TRANSFER" value="true"/>
+        <env name="STRIPE_SECRET" value=""/>
+        <env name="STRIPE_WEBHOOK_SECRET" value=""/>
+        <env name="DEPLOY_HOOK_TOKEN" value=""/>
     </php>
 </phpunit>

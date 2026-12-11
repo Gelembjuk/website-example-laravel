@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureModuleIsEnabled;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'module' => EnsureModuleIsEnabled::class,
+        ]);
+
+        // Called by Stripe's servers, which have no CSRF token; the request is
+        // verified by its signature instead (StripeWebhookController).
+        $middleware->preventRequestForgery(except: [
+            'stripe/webhook',
+            'deploy/hook',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

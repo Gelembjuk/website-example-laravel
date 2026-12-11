@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // Card payments through Stripe Checkout. Leave STRIPE_SECRET empty to hide the option.
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'api_base' => 'https://api.stripe.com/v1',
+    ],
+
 ];

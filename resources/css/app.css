@@ -1,10 +1,16 @@
 @import 'tailwindcss';
 @import '../../vendor/livewire/flux/dist/flux.css';
 
+@plugin '@tailwindcss/typography';
+
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
 @source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+[x-cloak] {
+    display: none !important;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -23,6 +29,7 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
+    /* The brand colour. Change these three lines to re-colour the whole site. */
     --color-accent: var(--color-neutral-800);
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
