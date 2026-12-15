@@ -82,6 +82,8 @@ following the file list in `docs/ARCHITECTURE.md`.
 - `composer test` - Pint check, PHPStan, all tests. Run it before saying a change is done.
 - `php artisan migrate:fresh --seed` - reset the local database to the demo content.
 - `php artisan app:make-admin you@example.com` - make (or create) an administrator.
+- `php artisan app:sync-skills` - after `boost:update`: copies `.ai/skills/` into `.claude/skills/`
+  and `.agents/skills/` as real folders. Never commit symlinks there: Windows checkouts break them.
 - `deploy/build.sh`, `deploy/deploy-ssh.sh`, `deploy/deploy-ftp.sh` - see `docs/DEPLOY.md`.
 
 === foundation rules ===

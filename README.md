@@ -40,6 +40,22 @@ Demo logins (password `password`):
 - `admin@example.com`: the administrator, try http://localhost:8000/admin
 - `customer@example.com`: a customer with orders
 
+### Starting on a fresh Windows computer
+
+1. Install [Git for Windows](https://git-scm.com/download/win) (Claude Code on Windows uses its
+   Git Bash, and you need git to get this template).
+2. Install [Laravel Herd](https://herd.laravel.com/windows): PHP 8.4+, Composer and Node.js with
+   the PHP extensions this site needs already switched on. (A plain PHP install on Windows ships
+   with intl, gd, zip and others switched off in `php.ini`.)
+3. Install [Claude Code](https://claude.com/claude-code), open a new terminal in an empty folder,
+   start `claude` and say, for example:
+
+   > Build me my own online store from the template https://github.com/Gelembjuk/website-example-laravel
+
+Everything for working on the site runs on Windows itself. For putting it online over SSH or FTP
+the deploy scripts need Linux tools (`rsync`, `lftp`): use WSL, see
+[docs/DEPLOY.md](docs/DEPLOY.md#on-windows).
+
 ## Make it your site with Claude Code
 
 Open the folder in Claude Code and describe what you want, for example:

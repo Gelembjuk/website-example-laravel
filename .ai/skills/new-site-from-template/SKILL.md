@@ -9,6 +9,17 @@ The template is a working site. Change it step by step and keep it working: run 
 after each step that touches PHP. Keep the patterns of the template (see the project guidelines);
 the person will come back later and ask for more, and a consistent code base makes that easy.
 
+## 0. Make sure it runs here first
+
+On a fresh computer nothing may be installed. Check `php -v` (8.4 or newer), `composer -V`,
+`node -v` (20 or newer), and that `php -m` lists intl, gd, zip, mbstring, bcmath, fileinfo,
+pdo_sqlite. If something is missing, tell the user what to install and wait:
+Laravel Herd (https://herd.laravel.com) on Windows and macOS installs PHP, Composer and Node with
+the right extensions in one go; on Linux use the system packages. Do not hand-edit a Windows
+`php.ini` unless the user prefers that. Then `composer setup`, and check the demo site opens
+(`composer dev`, http://localhost:8000) before changing anything. If `.claude/skills/*` are
+small text files instead of folders, run `php artisan app:sync-skills`.
+
 ## 1. Ask first, in one go
 
 Unless the user already said, ask these together (offer the default in brackets) and wait:

@@ -6,7 +6,7 @@
 #   build/release.zip    the same, for uploading through a hosting panel's file manager
 #
 # Only COMMITTED files are built (git archive): commit before you deploy.
-# Needs on this computer: git, PHP, Composer, Node.js/npm, zip.
+# Needs on this computer: git, PHP, Composer, Node.js/npm (zip if present, else PHP makes the zip).
 #
 set -euo pipefail
 
@@ -46,7 +46,21 @@ find bootstrap/cache -type f ! -name .gitignore -delete
 
 echo "==> Zipping"
 cd "$BUILD"
-zip -qr release.zip release
+if command -v zip >/dev/null; then
+    zip -qr release.zip release
+else
+    # Git Bash on Windows has no zip; PHP's zip extension (required anyway) does the same.
+    php -r '
+        $zip = new ZipArchive();
+        $zip->open("release.zip", ZipArchive::CREATE | ZipArchive::OVERWRITE) || exit(1);
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("release", FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
+        foreach ($files as $file) {
+            $name = str_replace("\\", "/", $files->getSubPathname() === "" ? "release" : "release/".$files->getSubPathname());
+            $file->isDir() ? $zip->addEmptyDir($name) : $zip->addFile($file->getPathname(), $name);
+        }
+        $zip->close() || exit(1);
+    '
+fi
 
 echo
 echo "Built $(cat "$RELEASE/REVISION"): $RELEASE"

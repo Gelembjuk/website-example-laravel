@@ -37,7 +37,7 @@ Both sides ──> Actions (app/Actions) ──> Models ──> MySQL
 | `routes/web.php`, `routes/blog.php`, `routes/shop.php` | Public routes; the `{page}` catch-all is last |
 | `routes/console.php` | The schedule: queue worker every minute, daily clean-ups |
 | `deploy/` | Build and deploy scripts for shared hosting |
-| `.ai/` | Instructions and skills for AI agents (Laravel Boost turns them into `CLAUDE.md`, `AGENTS.md`, `.claude/skills`) |
+| `.ai/` | Instructions and skills for AI agents (Laravel Boost turns them into `CLAUDE.md`, `AGENTS.md`, `.claude/skills`; `app:sync-skills` keeps the skill folders real copies, not symlinks, so they survive a Windows checkout) |
 
 ## Modules and their files
 

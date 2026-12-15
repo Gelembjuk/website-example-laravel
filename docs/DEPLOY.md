@@ -122,6 +122,27 @@ Commit, then run the same script again. It puts the site in maintenance mode for
 (SSH), uploads only what changed, runs new migrations and refreshes the caches. The server's
 `.env`, uploaded pictures and logs are never touched.
 
+## On Windows
+
+The deploy scripts are bash scripts that need `rsync` (SSH deploy) or `lftp` (FTP deploy).
+Windows does not have them, not even in Git Bash. Two ways:
+
+- **WSL (recommended).** In PowerShell as administrator: `wsl --install`, restart, open
+  "Ubuntu". Inside it install the tools once:
+  ```bash
+  sudo apt update
+  sudo apt install -y git rsync lftp zip unzip curl php8.4-cli php8.4-{mbstring,intl,gd,zip,bcmath,xml,curl,sqlite3,mysql}
+  curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
+  curl -sS https://getcomposer.org/installer | php && sudo mv composer.phar /usr/local/bin/composer
+  ```
+  (If `php8.4-cli` is not found, add the PHP repository first:
+  `sudo add-apt-repository ppa:ondrej/php && sudo apt update`.)
+  Then run the scripts from the project folder exactly as above. Simplest is to keep the project
+  inside WSL (`~/my-site`) and run Claude Code there too.
+- **Only the panel's file manager.** In Git Bash, `deploy/build.sh` works without extra tools
+  and makes `build/release.zip`. Upload and extract it as described under
+  "With nothing but the panel's file manager".
+
 ## Troubleshooting
 
 Start with the log: `storage/logs/laravel-YYYY-MM-DD.log` in the application folder.
