@@ -12,6 +12,7 @@ use App\Models\ProductCategory;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Storage;
 
 class DemoShopSeeder extends Seeder
 {
@@ -41,15 +42,21 @@ class DemoShopSeeder extends Seeder
             ],
         ];
 
+        // Each category has its own picture (mug, bowl, plate, vase) in two glazes, taken in turn.
+        $shapes = ['Mugs' => 'mug', 'Bowls' => 'bowl', 'Plates' => 'plate', 'Vases' => 'vase'];
+        $n = 0;
+
         foreach (array_keys($catalogue) as $sortOrder => $categoryName) {
             $category = ProductCategory::create(['name' => $categoryName, 'sort_order' => $sortOrder]);
 
             foreach ($catalogue[$categoryName] as [$name, $price, $description, $featured]) {
+                $n++;
                 Product::factory()->for($category, 'category')->create([
                     'name' => $name,
                     'price' => $price,
                     'description' => $description."\n\nEvery piece is made by hand, so each one is a little different.",
                     'is_featured' => $featured,
+                    'image' => $this->demoImage($shapes[$categoryName].'-'.(($n % 2) + 1).'.svg'),
                 ]);
             }
         }
@@ -97,5 +104,20 @@ class DemoShopSeeder extends Seeder
                 $order->update(['status' => OrderStatus::Completed]);
             }
         }
+    }
+
+    /**
+     * Puts a demo picture (database/seeders/demo-images) on the public disk, where uploads from
+     * the admin panel go, and returns its path for the product's image column.
+     */
+    private function demoImage(string $file): string
+    {
+        $path = 'products/demo/'.$file;
+
+        if (! Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->put($path, (string) file_get_contents(__DIR__.'/demo-images/'.$file));
+        }
+
+        return $path;
     }
 }

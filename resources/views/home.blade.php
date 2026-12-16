@@ -1,16 +1,20 @@
 <x-layouts::site>
-    <section class="border-b border-zinc-200 bg-gradient-to-b from-zinc-50 to-white py-20 sm:py-28 dark:border-zinc-800 dark:from-zinc-950 dark:to-zinc-900">
-        <x-site.container class="max-w-3xl text-center">
-            <h1 class="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl dark:text-white">{{ config('app.name') }}</h1>
-            <p class="mt-6 text-lg text-zinc-600 dark:text-zinc-400">{{ config('site.tagline') }}</p>
-            <div class="mt-10 flex flex-wrap justify-center gap-3">
-                @if (config('site.modules.shop'))
-                    <flux:button variant="primary" :href="route('shop.index')" wire:navigate>{{ __('Visit the shop') }}</flux:button>
-                @endif
-                @if (config('site.modules.blog'))
-                    <flux:button :href="route('blog.index')" wire:navigate>{{ __('Read the blog') }}</flux:button>
-                @endif
+    <section class="border-b border-zinc-200 bg-gradient-to-b from-zinc-50 to-white py-16 sm:py-24 dark:border-zinc-800 dark:from-zinc-950 dark:to-zinc-900">
+        <x-site.container class="grid items-center gap-10 md:grid-cols-2">
+            <div class="text-center md:text-start">
+                <h1 class="text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl dark:text-white">{{ config('app.name') }}</h1>
+                <p class="mt-6 text-lg text-zinc-600 dark:text-zinc-400">{{ config('site.tagline') }}</p>
+                <div class="mt-10 flex flex-wrap justify-center gap-3 md:justify-start">
+                    @if (config('site.modules.shop'))
+                        <flux:button variant="primary" :href="route('shop.index')" wire:navigate>{{ __('Visit the shop') }}</flux:button>
+                    @endif
+                    @if (config('site.modules.blog'))
+                        <flux:button :href="route('blog.index')" wire:navigate>{{ __('Read the blog') }}</flux:button>
+                    @endif
+                </div>
             </div>
+            {{-- The demo picture: replace public/images/hero.svg with a photo of the real business. --}}
+            <img src="{{ asset('images/hero.svg') }}" alt="" width="420" height="320" class="mx-auto w-full max-w-sm md:max-w-md">
         </x-site.container>
     </section>
 
